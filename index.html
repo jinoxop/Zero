@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calisthenics Journey 🏋️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-attachment: fixed;
+    color: #fff;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  /* تأثيرات الخلفية */
+  .bg-effect {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    z-index: -1;
+    animation: float 8s ease-in-out infinite;
+  }
+  .bg1 { background: #ff0080; top: -100px; right: -100px; }
+  .bg2 { background: #00f2fe; bottom: -100px; left: -100px; animation-delay: 3s; }
+  .bg3 { background: #a855f7; top: 50%; left: 50%; animation-delay: 5s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(50px, -50px) scale(1.2); }
+  }
+
+  .container { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    animation: slideDown 0.6s ease;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+    font-weight: 900;
+  }
+
+  .subtitle { color: #aaa; font-size: 1rem; }
+
+  /* Character Card */
+  .character-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    animation: fadeIn 0.8s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .char-header { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+  .avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff0080, #a855f7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    box-shadow: 0 0 30px rgba(255,0,128,0.5);
+    animation: pulse 2s infinite;
+    border: 3px solid #fff;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(255,0,128,0.5); }
+    50% { box-shadow: 0 0 50px rgba(255,0,128,0.9); }
+  }
+
+  .char-info { flex: 1; min-width: 200px; }
+
+  .char-name {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: #ffd700;
+    font-weight: bold;
+  }
+
+  .title-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff0080, #a855f7);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-top: 5px;
+  }
+
+  /* XP Bar */
+  .xp-container { margin-top: 20px; }
+  .xp-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+  .xp-bar {
+    height: 20px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0080, #ff8c00);
+    border-radius: 10px;
+    transition: width 0.8s ease;
+    box-shadow: 0 0 15px rgba(255,0,128,0.7);
+    position: relative;
+    overflow: hidden;
+  }
+  .xp-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shine 2s infinite;
+  }
+  @keyframes shine {
+    to { left: 100%; }
+  }
+
+  /* Stats grid */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-value { font-size: 1.5rem; font-weight: bold; color: #40e0d0; }
+  .stat-label { font-size: 0.8rem; color: #aaa; margin-top: 3px; }
+
+  /* Exercises */
+  .section-title {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .exercises { display: flex; flex-direction: column; gap: 15px; }
+
+  .exercise-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exercise-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,0,128,0.5);
+    box-shadow: 0 10px 30px rgba(255,0,128,0.2);
+  }
+
+  .exercise-card.completed {
+    border-color: #40e0d0;
+    box-shadow: 0 0 25px rgba(64,224,208,0.4);
+  }
+
+  .ex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ex-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ex-icon { font-size: 1.5rem; }
+
+  .ex-progress {
+    font-size: 0.9rem;
+    color: #40e0d0;
+    font-weight: bold;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #40e0d0, #00f2fe);
+    border-radius: 5px;
+    transition: width 0.5s ease;
+  }
+
+  .ex-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    color: #fff;
+  }
+
+  .btn-add {
+    background: linear-gradient(135deg, #ff0080, #a855f7);
+  }
+  .btn-add:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(255,0,128,0.5); }
+
+  .btn-plus {
+    background: rgba(64,224,208,0.2);
+    border: 1px solid #40e0d0;
+    flex: 0 0 auto;
+    min-width: 50px;
+  }
+  .btn-plus:hover { background: rgba(64,224,208,0.4); }
+
+  .btn-done {
+    background: linear-gradient(135deg, #00c851, #00a844);
+    display: none;
+  }
+  .btn-done.show { display: block; }
+
+  .btn-reset {
+    background: rgba(255,255,255,0.1);
+    flex: 0 0 auto;
+    min-width: 50px;
+    font-size: 1rem;
+  }
+
+  /* Popup effects */
+  .popup {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #ff0080, #a855f7);
+    padding: 30px 50px;
+    border-radius: 20px;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 20px 60px rgba(255,0,128,0.6);
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+  .popup.show { transform: translate(-50%, -50%) scale(1); }
+  .popup h2 { font-size: 2rem; margin-bottom: 10px; }
+  .popup p { font-size: 1.1rem; }
+
+  /* Particles */
+  .particle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 1.5rem;
+    z-index: 999;
+    animation: particleFloat 1.5s ease-out forwards;
+  }
+  @keyframes particleFloat {
+    0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0) rotate(720deg); }
+  }
+
+  /* Achievements */
+  .achievements {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .achievement {
+    text-align: center;
+    padding: 10px 5px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    opacity: 0.3;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .achievement.unlocked {
+    opacity: 1;
+    background: rgba(255,215,0,0.15);
+    border-color: #ffd700;
+    box-shadow: 0 0 15px rgba(255,215,0,0.3);
+  }
+  .achievement-icon { font-size: 1.8rem; display: block; }
+  .achievement-name { font-size: 0.7rem; margin-top: 5px; }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #00c851, #00a844);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    z-index: 1001;
+    transform: translateX(400px);
+    transition: transform 0.4s ease;
+    box-shadow: 0 10px 30px rgba(0,200,81,0.5);
+  }
+  .toast.show { transform: translateX(0); }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    .avatar { width: 70px; height: 70px; font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-effect bg1"></div>
+<div class="bg-effect bg2"></div>
+<div class="bg-effect bg3"></div>
+
+<div class="container">
+  <header>
+    <h1>🏋️ Calisthenics Journey</h1>
+    <p class="subtitle">رحلتك من الصفر إلى القمة 💪</p>
+  </header>
+
+  <!-- Character -->
+  <div class="character-card">
+    <div class="char-header">
+      <div class="avatar" id="avatar">🥋</div>
+      <div class="char-info">
+        <div class="char-name" id="charName">المبتدئ</div>
+        <div class="title-badge" id="titleBadge">🌱 مبتدئ</div>
+      </div>
+    </div>
+
+    <div class="xp-container">
+      <div class="xp-label">
+        <span>المستوى <span id="levelNum">1</span></span>
+        <span id="xpText">0 / 100 XP</span>
+      </div>
+      <div class="xp-bar">
+        <div class="xp-fill" id="xpFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-value" id="statPushups">0</div>
+        <div class="stat-label">Push-ups</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statDips">0</div>
+        <div class="stat-label">Dips</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statDiamond">0</div>
+        <div class="stat-label">Diamond</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statStreak">0</div>
+        <div class="stat-label">🔥 Streak</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievements -->
+  <div class="character-card">
+    <div class="section-title">🏆 الألقاب والإنجازات</div>
+    <div class="achievements" id="achievements"></div>
+  </div>
+
+  <!-- Exercises -->
+  <div class="character-card">
+    <div class="section-title">💪 التمارين اليومية</div>
+    <div class="exercises" id="exercises"></div>
+  </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <h2 id="popupTitle">🎉</h2>
+  <p id="popupMsg"></p>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅</div>
+
+<script>
+// ============ البيانات ============
+const EXERCISES = [
+  { id: 'pushup',  name: 'Push-ups',        icon: '🤸', target: 100, xpPerRep: 1 },
+  { id: 'dips',    name: 'Dips',            icon: '💪', target: 100, xpPerRep: 1.5 },
+  { id: 'diamond', name: 'Diamond Push-ups',icon: '💎', target: 50,  xpPerRep: 2 }
+];
+
+const TITLES = [
+  { xp: 0,    name: '🌱 مبتدئ',        color: '#888' },
+  { xp: 100,  name: '🔥 متحمس',       color: '#ff8c00' },
+  { xp: 300,  name: '⚡ محارب',        color: '#ffd700' },
+  { xp: 600,  name: '🛡️ مقاتل',       color: '#40e0d0' },
+  { xp: 1000, name: '👊 محترف',        color: '#00c851' },
+  { xp: 1500, name: '🏆 بطل',          color: '#ff0080' },
+  { xp: 2500, name: '💀 أسطورة',       color: '#a855f7' },
+  { xp: 4000, name: '👑 ملك الكاليستينكس', color: '#ffd700' }
+];
+
+const ACHIEVEMENTS = [
+  { id: 'first',    icon: '🎯', name: 'البداية',    check: d => d.totalReps >= 1 },
+  { id: 'ten',      icon: '🔟', name: '10 reps',    check: d => d.totalReps >= 10 },
+  { id: 'fifty',    icon: '💯', name: '50 reps',    check: d => d.totalReps >= 50 },
+  { id: 'hundred',  icon: '🏅', name: '100 reps',   check: d => d.totalReps >= 100 },
+  { id: 'twofifty', icon: '💪', name: '250 reps',   check: d => d.totalReps >= 250 },
+  { id: 'fivehundred', icon: '🔥', name: '500 reps', check: d => d.totalReps >= 500 },
+  { id: 'streak3',  icon: '📅', name: '3 أيام',     check: d => d.streak >= 3 },
+  { id: 'streak7',  icon: '🗓️', name: 'أسبوع',      check: d => d.streak >= 7 },
+  { id: 'level5',   icon: '⭐', name: 'مستوى 5',    check: d => d.level >= 5 },
+  { id: 'level10',  icon: '🌟', name: 'مستوى 10',   check: d => d.level >= 10 }
+];
+
+// ============ الحالة ============
+let state = loadState();
+
+function defaultState() {
+  const d = {
+    level: 1,
+    xp: 0,
+    totalXp: 0,
+    streak: 0,
+    lastDate: null,
+    totalReps: 0,
+    exercises: {},
+    achievements: [],
+    dailyDate: new Date().toDateString()
+  };
+  EXERCISES.forEach(e => d.exercises[e.id] = 0);
+  return d;
+}
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('calisthenicsState'));
+    if (!saved) return defaultState();
+    // reset daily progress if new day
+    const today = new Date().toDateString();
+    if (saved.dailyDate !== today) {
+      EXERCISES.forEach(e => saved.exercises[e.id] = 0);
+      saved.dailyDate = today;
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      if (saved.lastDate === yesterday) {
+        saved.streak = (saved.streak || 0) + 1;
+      } else if (saved.lastDate !== today) {
+        saved.streak = 1;
+      }
+      saved.lastDate = today;
+    }
+    return saved;
+  } catch { return defaultState(); }
+}
+
+function saveState() {
+  localStorage.setItem('calisthenicsState', JSON.stringify(state));
+}
+
+// ============ XP & Level ============
+function xpForLevel(lvl) {
+  return 100 + (lvl - 1) * 50; // 100, 150, 200, ...
+}
+
+function getTitle() {
+  let t = TITLES[0];
+  for (const title of TITLES) {
+    if (state.totalXp >= title.xp) t = title;
+  }
+  return t;
+}
+
+function addXp(amount) {
+  state.xp += amount;
+  state.totalXp += amount;
+  let leveledUp = false;
+  
+  while (state.xp >= xpForLevel(state.level)) {
+    state.xp -= xpForLevel(state.level);
+    state.level++;
+    leveledUp = true;
+  }
+  
+  if (leveledUp) {
+    showPopup('🎊 مستوى جديد!', `وصلت للمستوى ${state.level}!`);
+    spawnParticles('⭐', 15);
+    checkAchievements();
+  }
+}
+
+// ============ Render ============
+function render() {
+  const title = getTitle();
+  document.getElementById('titleBadge').textContent = title.name;
+  document.getElementById('titleBadge').style.background = `linear-gradient(135deg, ${title.color}, #a855f7)`;
+  document.getElementById('charName').textContent = title.name.replace(/[^\u0600-\u06FF\s]/g, '').trim() || 'المحارب';
+  document.getElementById('levelNum').textContent = state.level;
+  
+  const needed = xpForLevel(state.level);
+  const pct = Math.min(100, (state.xp / needed) * 100);
+  document.getElementById('xpFill').style.width = pct + '%';
+  document.getElementById('xpText').textContent = `${state.xp} / ${needed} XP`;
+  
+  document.getElementById('statPushups').textContent = state.exercises.pushup;
+  document.getElementById('statDips').textContent = state.exercises.dips;
+  document.getElementById('statDiamond').textContent = state.exercises.diamond;
+  document.getElementById('statStreak').textContent = state.streak;
+
+  // Exercises
+  const exContainer = document.getElementById('exercises');
+  exContainer.innerHTML = EXERCISES.map(ex => {
+    const done = state.exercises[ex.id];
+    const pct = Math.min(100, (done / ex.target) * 100);
+    const completed = done >= ex.target;
+    return `
+      <div class="exercise-card ${completed ? 'completed' : ''}">
+        <div class="ex-header">
+          <div class="ex-name">
+            <span class="ex-icon">${ex.icon}</span>
+            ${ex.name}
+          </div>
+          <div class="ex-progress">${done} / ${ex.target}</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: ${pct}%"></div>
+        </div>
+        <div class="ex-controls">
+          <button class="btn btn-add" onclick="doReps('${ex.id}', 10)">+10</button>
+          <button class="btn btn-plus" onclick="doReps('${ex.id}', 5)">+5</button>
+          <button class="btn btn-plus" onclick="doReps('${ex.id}', 1)">+1</button>
+          <button class="btn btn-done ${completed ? 'show' : ''}" onclick="completeAll('${ex.id}')">✓ خلصت</button>
+          <button class="btn btn-reset" onclick="resetEx('${ex.id}')">↺</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Achievements
+  const achContainer = document.getElementById('achievements');
+  achContainer.innerHTML = ACHIEVEMENTS.map(a => {
+    const unlocked = state.achievements.includes(a.id);
+    return `
+      <div class="achievement ${unlocked ? 'unlocked' : ''}">
+        <span class="achievement-icon">${a.icon}</span>
+        <div class="achievement-name">${a.name}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ============ Actions ============
+function doReps(exId, count) {
+  const ex = EXERCISES.find(e => e.id === exId);
+  const before = state.exercises[exId];
+  if (before >= ex.target) return;
+  
+  const actual = Math.min(count, ex.target - before);
+  state.exercises[exId] += actual;
+  state.totalReps += actual;
+  
+  const xpGain = Math.round(actual * ex.xpPerRep);
+  addXp(xpGain);
+  
+  // effects
+  spawnParticles('💪', actual);
+  showToast(`+${actual} ${ex.name} • +${xpGain} XP`);
+  
+  if (state.exercises[exId] >= ex.target && before < ex.target) {
+    setTimeout(() => {
+      showPopup('🏆 هدف مكتمل!', `${ex.name} ${ex.target} خلصت!`);
+      spawnParticles('🎉', 20);
+      addXp(50); // bonus
+    }, 300);
+  }
+  
+  checkAchievements();
+  saveState();
+  render();
+}
+
+function completeAll(exId) {
+  const ex = EXERCISES.find(e => e.id === exId);
+  doReps(exId, ex.target);
+}
+
+function resetEx(exId) {
+  if (!confirm('متأكد من التصفير؟ (راح تخسر XP التمرين)')) return;
+  const ex = EXERCISES.find(e => e.id === exId);
+  const lost = state.exercises[exId];
+  state.exercises[exId] = 0;
+  state.totalReps = Math.max(0, state.totalReps - lost);
+  saveState();
+  render();
+}
+
+// ============ Achievements ============
+function checkAchievements() {
+  ACHIEVEMENTS.forEach(a => {
+    if (!state.achievements.includes(a.id) && a.check(state)) {
+      state.achievements.push(a.id);
+      setTimeout(() => {
+        showPopup('🏆 إنجاز جديد!', `${a.icon} ${a.name}`);
+        spawnParticles('✨', 15);
+        addXp(25);
+      }, 500);
+    }
+  });
+}
+
+// ============ Effects ============
+function spawnParticles(emoji, count = 8) {
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.textContent = emoji;
+      p.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 200) + 'px';
+      p.style.top = (window.innerHeight / 2 + (Math.random() - 0.5) * 100) + 'px';
+      p.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1500);
+    }, i * 50);
+  }
+}
+
+function showPopup(title, msg) {
+  const popup = document.getElementById('popup');
+  document.getElementById('popupTitle').textContent = title;
+  document.getElementById('popupMsg').textContent = msg;
+  popup.classList.add('show');
+  setTimeout(() => popup.classList.remove('show'), 2000);
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✅ ' + msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ============ Init ============
+// handle streak on first load
+if (!state.lastDate) {
+  state.lastDate = new Date().toDateString();
+  state.streak = 1;
+  saveState();
+}
+
+render();
+</script>
+</body>
+</html>
